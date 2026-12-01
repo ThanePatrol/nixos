@@ -295,15 +295,6 @@ in
       StateDirectory = "copy-torrent";
     };
   };
-  systemd.services.download-hsbc = {
-    script = ''
-      ${pkgs.nix}/bin/nix develop /home/hugh/dev/finance -c ${pkgs.bash}/bin/bash -c 'make fresh-vnc-debug && sleep 10 && make hsbc-download'
-    '';
-    serviceConfig = {
-      WorkingDirectory = "/home/hugh/dev/finance";
-      User = "hugh";
-    };
-  };
 
   systemd.services.cloudflare-ddns = {
     script = ''
@@ -407,6 +398,7 @@ in
     age.generateKey = false;
     secrets = {
       # keep-sorted start
+
       allowed_emails = { };
       backblaze_application_key = {
         owner = "${username}";
@@ -425,6 +417,10 @@ in
       google_redirect_uri = { };
       grafana_secret_key = { };
       ipmi_password = { };
+      jmap_hostname = { };
+      jmap_recipients = { };
+      jmap_token = { };
+      jmap_username = { };
       latitude = { };
       longitude = { };
       mosquitto_password = { };
