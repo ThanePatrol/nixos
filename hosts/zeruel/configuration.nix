@@ -162,6 +162,7 @@ in
     ../../homelab/proxy.nix
     # ../../homelab/pihole.nix
     ../../homelab/blog.nix
+    ../../homelab/dates/date-notification.nix
   ];
   _module.args = {
     toMonitor = serviceNamesToMonitor;
