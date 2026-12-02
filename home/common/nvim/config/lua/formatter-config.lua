@@ -114,7 +114,7 @@ local universal_files = {
 
     ["*"] = {
         function()
-            return {exe = "sed", args = {"s/[ \t]*$//"}, stdin = true}
+            return {exe = "sed", args = {'"s/[ \t]*$//"'}, stdin = true}
         end, function()
             return {
                 exe = "keep-sorted",
