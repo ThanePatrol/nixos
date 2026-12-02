@@ -63,7 +63,12 @@ in
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt";
     age.generateKey = false;
     secrets = {
-
+      rclone_crypt_password = {
+        owner = "${username}";
+      };
+      rclone_crypt_salt = {
+        owner = "${username}";
+      };
       backblaze_key_id = {
         owner = "${username}";
       };

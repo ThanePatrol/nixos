@@ -268,7 +268,7 @@ in
       # prevent shutdown until backup finishes
       ${pkgs.systemd}/bin/systemd-inhibit --why="backing up ssds! 😋" ${pkgs.rclone}/bin/rclone --config=${rcloneConfPath} sync ${ssdFolder} "$new_folder_name"
 
-      ${pkgs.systemd}/bin/systemd-inhibit --why="backing up remote! 😋" ${pkgs.rclone}/bin/rclone --config=${rcloneConfPath} sync "$new_folder_name/" b2backup:thane-patrol-ironwolfs/
+      ${pkgs.systemd}/bin/systemd-inhibit --why="backing up remote! 😋" ${pkgs.rclone}/bin/rclone --config=${rcloneConfPath} sync "$new_folder_name/" b2crypt:thane-patrol-ironwolfs/
 
       ${pkgs.util-linux}/bin/umount ${hddBackupFolder}
     '';
@@ -406,35 +406,42 @@ in
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt";
     age.generateKey = false;
     secrets = {
-      wifi_password = { };
-      latitude = { };
-      longitude = { };
-      time_zone = { };
-      mosquitto_password = { };
-      user_agent = { };
-      wap_password = { };
-      westo_iphone_mac = { };
-      thane_fold_mac = { };
-      thane_pixel_mac = { };
-      grafana_secret_key = { };
-
-      backblaze_key_id = {
-        owner = "${username}";
-      };
+      # keep-sorted start
+      allowed_emails = { };
       backblaze_application_key = {
         owner = "${username}";
       };
-      ipmi_password = { };
-      gmail_app_password = { };
-      cloudflare_certbot_api_key = { };
-      cloudflare_api_key = { };
+      backblaze_key_id = {
+        owner = "${username}";
+      };
       cloudflare_account_id = { };
-      cloudflare_zone_id = { };
+      cloudflare_api_key = { };
+      cloudflare_certbot_api_key = { };
       cloudflare_login_dns_record_id = { };
+      cloudflare_zone_id = { };
+      gmail_app_password = { };
       google_client_id = { };
       google_client_secret = { };
       google_redirect_uri = { };
-      allowed_emails = { };
+      grafana_secret_key = { };
+      ipmi_password = { };
+      latitude = { };
+      longitude = { };
+      mosquitto_password = { };
+      rclone_crypt_password = {
+        owner = "${username}";
+      };
+      rclone_crypt_salt = {
+        owner = "${username}";
+      };
+      thane_fold_mac = { };
+      thane_pixel_mac = { };
+      time_zone = { };
+      user_agent = { };
+      wap_password = { };
+      westo_iphone_mac = { };
+      wifi_password = { };
+      # keep-sorted end
     };
     templates."ha-secrets.yaml" = {
       content = ''
