@@ -142,6 +142,8 @@ in
           else
             "exec wofi --show drun"
         );
+        "${mod}+y" =
+          "exec cliphist list | wofi --show dmenu --insensitive --width 900 --height 300 | cliphist decode | wl-copy";
         "${mod}+h" = "focus left";
         "${mod}+l" = "focus right";
         "${mod}+k" = "focus up";
