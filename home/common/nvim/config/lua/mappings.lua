@@ -128,12 +128,8 @@ vim.keymap.set('n', 'vi`', function() custom_text_objects.inner_backtick() end,
 vim.keymap.set('n', 'va`', function() custom_text_objects.around_backtick() end,
                {desc = 'Visual around backtick'})
 
-local function file_path_to_clipboard()
-    local file_path = vim.fn.expand('%')
-    vim.fn.setreg('+', file_path)
-end
-
-vim.keymap.set('n', '<leader>d', file_path_to_clipboard)
+vim.keymap.set('n', '<leader>da', require('utils').file_path_to_clipboard)
+vim.keymap.set('n', '<leader>dz', require('utils').file_path_as_cs_link)
 -- Custom scripts end
 
 -- Tabs start
@@ -171,5 +167,6 @@ vim.keymap.set('n', '<leader>st',
 -- Mermaid end
 
 -- Agy start
-vim.keymap.set('n', '<leader>j', function ()require('utils').run_command_in_term(
-                   is_work and "jetski" or "agy", {}) end, {desc = "[J]etski"})
+vim.keymap.set('n', '<leader>j', function()
+    require('utils').run_command_in_term(is_work and "jetski" or "agy", {})
+end, {desc = "[J]etski"})

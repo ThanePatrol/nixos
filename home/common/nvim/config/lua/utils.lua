@@ -2,6 +2,8 @@ local M = {}
 
 function M.is_cloudtop() return vim.env.CORP_WORK_ENV == "true" end
 
+function M.get_base_cl() return vim.env.CORP_BASELINE_CL end
+
 --- Open a terminal in a new tab and run a command.
 ---@param cmd string|string[] Command string (run via shell) or argv list (exec directly)
 ---@param opts? table Optional jobstart/termopen options (e.g. cwd, env, on_exit)
@@ -12,6 +14,21 @@ function M.run_command_in_term(cmd, opts)
     vim.fn.jobstart(cmd, job_opts)
 
     vim.cmd.startinsert()
+end
+
+--- Sets current file path to system clipboard.
+function M.file_path_to_clipboard()
+    local file_path = vim.fn.expand('%')
+    vim.fn.setreg('+', file_path)
+end
+
+--- Gets current path as a code search link.
+function M.file_path_as_cs_link()
+    local cs_link = "cs/google3/" .. vim.fn.expand('%') .. "?l=" ..
+                        tostring(vim.api.nvim_win_get_cursor(0)[1]) .. "&rcl=" ..
+                        M.get_base_cl()
+
+    vim.fn.setreg('+', cs_link)
 end
 
 -- TODO: In markdown files have a util function to preview currently selected mermaid blocks in visual mode
@@ -60,7 +77,7 @@ end
 
 function M.preview_svg() end
 
--- TODO: Don't couple this with the svg itself. 
+-- TODO: Don't couple this with the svg itself.
 -- Also add anchor tags for download of png and svg.
 ---@param port integer The port to listen on.
 ---@param svg_path string The absolute path to the svg to serve.

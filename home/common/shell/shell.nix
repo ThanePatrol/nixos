@@ -24,6 +24,20 @@ let
     export REPLACE_BLAZE_WITH_DBIP=""
     export CORP_WORK_ENV=true
     export BUGGED_COMMENT_FORMAT=markdown
+
+    # Reads the current baseline CL and exports environment var.
+    update_my_baseline_cl() {
+      if [[ "$(pwd)" == /google/src/cloud/* ]]; then
+        local baseline_cl
+        if baseline_cl="$(srcfs get_readonly 2>/dev/null)"; then
+          export CORP_BASELINE_CL="$baseline_cl"
+          return 0
+        fi
+      fi
+      unset CORP_BASELINE_CL
+    }
+    autoload -Uz add-zsh-hook
+    add-zsh-hook chpwd update_my_baseline_cl
   '';
   # Need the google git first in path instead of oss git
   workExports = ''
