@@ -334,7 +334,7 @@ in
       main_domain="login.mandalidis.com"
       main_domain_id="$(echo $LOGIN_DNS_RECORD_ID)"
 
-      send_for_domain "$main_domain" "$main_domain_id" 
+      send_for_domain "$main_domain" "$main_domain_id"
     '';
     serviceConfig = {
       Type = "oneshot";
@@ -366,14 +366,14 @@ in
       Unit = "cloudflare-ddns.service";
     };
   };
-  # systemd.timers.copy-torrent-jellyfin = {
-  #   wantedBy = [ "timers.target" ];
-  #   timerConfig = {
-  #     OnBootSec = "5m";
-  #     OnUnitActiveSec = "5m";
-  #     Unit = "copy-torrent-jellyfin.service";
-  #   };
-  # };
+  systemd.timers.copy-torrent-jellyfin = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "5m";
+      OnUnitActiveSec = "5m";
+      Unit = "copy-torrent-jellyfin.service";
+    };
+  };
   systemd.timers."${ssdBackupSystemdServiceName}" = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
