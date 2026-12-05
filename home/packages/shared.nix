@@ -72,7 +72,6 @@ let
     pkg-config # build tools
     probe-rs-tools
     sphinx # python docs generator
-    texliveFull
     tldr
     # keep-sorted end
   ];
