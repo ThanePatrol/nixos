@@ -164,7 +164,6 @@ in
     ../../homelab/monitoring.nix
     ../../homelab/remote.nix
     ../../homelab/proxy.nix
-    # ../../homelab/pihole.nix
     ../../homelab/blog.nix
     ../../homelab/dates/date-notification.nix
   ];
@@ -632,11 +631,6 @@ in
         HTTP_PORT = ports.exposeProxy.forgejo.port;
       };
     };
-    # TODO: Setup runners with services.forgejo-runner
-    # actions = {
-    #   ENABLED = true;
-    #   DEFAULT_ACTIONS_URL = "github";
-    # };
   };
 
   services.paperless = {

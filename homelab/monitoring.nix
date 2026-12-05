@@ -197,11 +197,6 @@ in
     };
 
   };
-  # TODO - Setup process monitor.
-  services.prometheus.exporters.process = {
-    enable = true;
-    port = ports.noFirewall.processExporter;
-  };
 
   # TODO - Add grafana dashboards for:
   # 1. [ ] WAN traffic - need something on router

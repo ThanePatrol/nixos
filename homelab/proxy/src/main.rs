@@ -19,10 +19,10 @@ use pingora::apps::http_app::HttpServer;
 use pingora::apps::http_app::ServeHttp;
 use pingora::protocols::http::ServerSession;
 use pingora::services::listening::Service;
-use prometheus::{IntCounter, register_int_counter};
+use prometheus::{register_int_counter, IntCounter};
 
 use serde::{Deserialize, Serialize};
-use tracing::{Level, debug, info};
+use tracing::{debug, info, Level};
 use tracing_subscriber::FmtSubscriber;
 
 use crate::login::SessionStore;
@@ -244,7 +244,8 @@ fn main() {
         .into_iter()
         .inspect(|r| info!("registering route: {:?}", r))
         .fold(HashMap::new(), |mut accumulator, route| {
-            // TODO: Pass this in properly.
+            // The login page needs proper TLS.
+            // Everything else does not so just crudge substring match.
             let is_tls = route.hostname.contains("login");
             accumulator.insert(
                 route.hostname,

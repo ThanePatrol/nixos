@@ -71,8 +71,7 @@ in
       // (
         if isWork then
           {
-            # TODO: double check if wayland of xwayland.
-            "2" = [ { class = "google-chrome"; } ];
+            "2" = [ { app_id = "google-chrome"; } ];
             "3" = chromeAppCriteria gmail;
             "4" = chromeAppCriteria calendar;
 
@@ -135,7 +134,6 @@ in
 
       keybindings = {
         "${mod}+q" = "kill";
-        # TODO: A better way to manage this.
         "Mod4+space" = (
           if isWork then
             "exec XDG_DATA_DIRS=/home/hmandalidis/.nix-profile/share:/usr/share:/home/hmandalidis/.local/share wofi --show drun"
