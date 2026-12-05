@@ -145,16 +145,6 @@ let
       ;
   };
 
-  copyMoviesAndShows = pkgs.writers.writePython3Bin "copy-movies-shows" {
-    libraries = with pkgs.python3Packages; [
-      requests
-    ];
-    flakeIgnore = [
-      "E501"
-      "W503"
-    ];
-  } (builtins.readFile ../../homelab/scripts/copy-movies-shows.py);
-
   syspackages = import ../../system/linux/packages/packages.nix { inherit pkgs isWork; };
 in
 {
@@ -293,16 +283,6 @@ in
       User = "root";
     };
   };
-  systemd.services.copy-torrent-jellyfin = {
-    script = ''
-      ${copyMoviesAndShows}/bin/copy-movies-shows
-    '';
-    serviceConfig = {
-      Type = "oneshot";
-      User = "root";
-      StateDirectory = "copy-torrent";
-    };
-  };
 
   systemd.services.cloudflare-ddns = {
     script = ''
@@ -363,14 +343,6 @@ in
       OnBootSec = "20s";
       OnUnitActiveSec = "5m";
       Unit = "cloudflare-ddns.service";
-    };
-  };
-  systemd.timers.copy-torrent-jellyfin = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "5m";
-      OnUnitActiveSec = "5m";
-      Unit = "copy-torrent-jellyfin.service";
     };
   };
   systemd.timers."${ssdBackupSystemdServiceName}" = {
