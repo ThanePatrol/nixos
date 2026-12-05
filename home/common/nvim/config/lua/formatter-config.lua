@@ -33,7 +33,6 @@ local python_formatter = function()
     }
 end
 
--- FIXME add a startup of prettierd
 local web_formatter = function()
     return {
         exe = "prettier",

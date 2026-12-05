@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   minimal,
   ...
 }:
@@ -52,6 +51,7 @@ let
     ripgrep # nice and fast grep alternative for large codebases
     sops
     unzip
+    vulnix
     zip # CLI compression
     zlib
     # keep-sorted end

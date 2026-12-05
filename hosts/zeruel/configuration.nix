@@ -15,7 +15,6 @@ let
   email = customArgs.email;
   inputs = customArgs.inputs;
   gitUserName = customArgs.gitUserName;
-  system = customArgs.system;
 
   rcloneConfPath = "/home/hugh/.config/rclone/rclone.conf";
   homeDirectory = "/home/hugh";
