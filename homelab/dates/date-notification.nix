@@ -34,7 +34,6 @@ in
 
   systemd.services.collect-dates = {
     description = "Collect information about potential upcoming dates.";
-    wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
     serviceConfig = {
       DynamicUser = true;
@@ -55,6 +54,7 @@ in
     timerConfig = {
       OnCalendar = "weekly"; # Defaults to Monday at 00:00 AEDT.
       Unit = "collect-dates.service";
+      Persistent = true; # Don't run again until it's definitely been a week.
     };
   };
 }
