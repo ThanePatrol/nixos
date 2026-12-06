@@ -118,6 +118,9 @@ in
       zle -N edit-command-line
       bindkey "^X^E" edit-command-line
 
+      # Use # for comments on shell.
+      setopt interactivecomments
+
     ''
     + (if isDarwin then macInit else "")
     + (if isWork then workExports else "")
