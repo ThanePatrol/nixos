@@ -162,7 +162,7 @@ in
         "${mod}+Down" = "move down";
 
         "Mod4+Shift+4" =
-          ''exec grim -g "$(slurp)" - | tee "$(xdg-user-dir PICTURES)/screenshot_$(date '+%Y-%m-%d-%H%M%S.png')" | wl-copy'';
+          ''exec grim -g "$(slurp)" - | tee "$HOME/Pictures/screenshot_$(date '+%Y-%m-%d-%H%M%S.png')" | wl-copy'';
         "${mod}+Control+q" = "exec ${lockScreen}/bin/lock-screen";
 
         # XF86 options https://github.com/xkbcommon/libxkbcommon/blob/master/include/xkbcommon/xkbcommon-keysyms.h
