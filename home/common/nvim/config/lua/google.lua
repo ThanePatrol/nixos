@@ -10,7 +10,8 @@ vim.schedule(function()
             -- Max width in character to render a comment's text before wrapping to a newline.
             max_comment_width = 110,
             -- Render comment threads marked as resolved?
-            render_resolved_threads = true
+            render_resolved_threads = true,
+            action_mapping = "<Plug>(CritiqueCommentAction)"
         },
         -- Debug message level
         debug = 0,

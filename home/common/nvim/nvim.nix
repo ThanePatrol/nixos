@@ -27,6 +27,14 @@ let
       name = "telescope-codesearch";
     };
   };
+  telescopeCitc = pkgs.vimUtils.buildVimPlugin {
+    pname = "telescope-citc";
+    version = "1.0";
+    src = builtins.path {
+      path = "/usr/local/google/home/hmandalidis/nvim-plugins/telescope-citc.nvim";
+      name = "telescope-citc";
+    };
+  };
 
   critique = pkgs.vimUtils.buildVimPlugin {
     pname = "critique-nvim";
@@ -44,6 +52,7 @@ let
 
   workPlugins = [
     telescopeCodesearch
+    telescopeCitc
     critique
   ];
 
