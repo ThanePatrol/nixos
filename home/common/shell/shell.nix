@@ -51,6 +51,7 @@ in
     enable = true;
     enableCompletion = true;
     autosuggestion.enable = true;
+    defaultKeymap = "emacs";
     envExtra = ''
       export EDITOR="nvim"
       export MANPAGER='nvim +Man!'
