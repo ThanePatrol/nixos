@@ -72,25 +72,6 @@ in
       with pkgs.vimPlugins;
       [
         # keep-sorted start
-        # allow movement between tmux panes
-        # Colorschemes
-        # colour preview in editor
-        # convenient testing
-        # format on save
-        # icons!
-        # ide-like git highlighting
-        # lsp helper, sets up root_dir, on_attach and other niceties
-        # Quick fixes for issues in file
-        # Renders markdown nicely
-        # Tree view with editable buffer
-        #add emoji!
-        #awesome file search
-        #Completions
-        #General
-        #indent lines
-        #snippets
-        #status bar
-        #syntax highlighting
         catppuccin-nvim
         cmp-nvim-lsp
         cmp_luasnip
@@ -123,18 +104,6 @@ in
 
     extraPackages = with pkgs; [
       # keep-sorted start
-      # generic sql
-      # go
-      # Markdown
-      # provides many packages, including clangd
-      # Rego policy files
-      #Language servers
-      #latex
-      #nix
-      #python
-      #rust
-      #terraform lsp
-      #typescript/web
       bash-language-server
       black
       delve

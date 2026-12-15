@@ -204,32 +204,12 @@ in
       ];
 
       ui = {
-        # diff-editor = "vimdiff";
-        # TODO: Fix mergiraf or get rid of it.
-        # merge-editor = "${pkgs.mergiraf}/bin/mergiraf";
         default-command = "status";
       };
 
-      # merge-tools.mergiraf = {
-      #   program = "${pkgs.mergiraf}/bin/mergiraf";
-      #   merge-args = [
-      #     "merge"
-      #     "$base"
-      #     "$left"
-      #     "$right"
-      #     "-o"
-      #     "$output"
-      #     "-l"
-      #     "$marker_length"
-      #     "-p"
-      #     "$path"
-      #     "--fast"
-      #   ];
-      #   merge-conflict-exit-codes = [ 1 ];
-      #   edit-args = [ ];
-      #   diff-args = [ ];
-      #
-      # };
+      snapshot = {
+        max-new-file-size = "10MiB";
+      };
 
       aliases = allAliases;
 
