@@ -13,31 +13,12 @@ let
     echo $last_three
   '';
 
-  # We could add this to a agy.nix or similar but it would be messy with work vs home differences.
-  # Manually manage the config file that actually calls this for now.
-  agyStatusLine = pkgs.writeShellScriptBin "get-agent-status" ''
-    input=$(</dev/stdin)
-
-    IFS='|' read -r state confirm <<< "$(printf '%s' "$input" | ${pkgs.jaq}/bin/jaq -r '"\(.agent_state // "")|\(.tool_confirmation_pending // false)"')"
-    if [ -n "$TMUX" ]; then
-    	if [ "$confirm" == 'true' ] || [ "$state" == 'reviewing' ] || [ "$state" == 'tool_use' ]; then
-    		tmux set-option -w -t "$TMUX_PANE" @llm_status " "
-    	elif [ "$state" == 'idle' ]; then
-    		tmux set-option -w -t "$TMUX_PANE" @llm_status "✅ "
-    	elif [ "$state" == 'working' ]; then
-    		tmux set-option -w -t "$TMUX_PANE" @llm_status " "
-    	fi
-      # The only status we miss here is authenticating, which I don't care about.
-    fi
-  '';
-
   agySidebar = import ./tmux-agy-sidebar { inherit pkgs; };
 
 in
 {
   home.packages = [
     pkgs.tmux
-    agyStatusLine
     agySidebar.hook
   ];
 
