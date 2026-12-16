@@ -18,24 +18,27 @@ let
   agyStatusLine = pkgs.writeShellScriptBin "get-agent-status" ''
     input=$(</dev/stdin)
 
-    state="$(echo "$input" | jq '.agent_state' | tr -d '"')"
+    IFS='|' read -r state confirm <<< "$(printf '%s' "$input" | ${pkgs.jaq}/bin/jaq -r '"\(.agent_state // "")|\(.tool_confirmation_pending // false)"')"
     if [ -n "$TMUX" ]; then
-    	if [ "$state" == 'idle' ]; then
-    		tmux set-option -w -t "$TMUX_PANE" @llm_status "✅ "
-    	elif [ "$state" == 'reviewing' ]; then
+    	if [ "$confirm" == 'true' ] || [ "$state" == 'reviewing' ] || [ "$state" == 'tool_use' ]; then
     		tmux set-option -w -t "$TMUX_PANE" @llm_status " "
-    	elif [ "$state" == 'working' ] || [ "$state" == "tool_use" ]; then
+    	elif [ "$state" == 'idle' ]; then
+    		tmux set-option -w -t "$TMUX_PANE" @llm_status "✅ "
+    	elif [ "$state" == 'working' ]; then
     		tmux set-option -w -t "$TMUX_PANE" @llm_status " "
     	fi
       # The only status we miss here is authenticating, which I don't care about.
     fi
   '';
 
+  agySidebar = import ./tmux-agy-sidebar { inherit pkgs; };
+
 in
 {
   home.packages = [
     pkgs.tmux
     agyStatusLine
+    agySidebar.hook
   ];
 
   programs.tmux = {
@@ -50,6 +53,7 @@ in
     plugins = [
       pkgs.tmuxPlugins.catppuccin
       pkgs.tmuxPlugins.vim-tmux-navigator
+      agySidebar.plugin
     ];
 
     extraConfig = ''
