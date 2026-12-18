@@ -4,6 +4,7 @@
   config,
   toMonitor,
   ports,
+  ssdFolder,
   ...
 }:
 
@@ -70,7 +71,7 @@ in
       "--collector.systemd.enable-start-time-metrics"
       "--collector.systemd.enable-task-metrics"
       "--collector.systemd.enable-restarts-metrics"
-      "--collector.filesystem.mount-points-include=^(/|/home/hugh/SSDs|/nix/store)$"
+      "--collector.filesystem.mount-points-include=^(/|${ssdFolder}|/nix/store)$"
       "--collector.filesystem.fs-types-include=^(xfs|btrfs|ext4)$"
     ];
   };

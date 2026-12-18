@@ -19,11 +19,11 @@ let
 
   rcloneConfPath = "/home/hugh/.config/rclone/rclone.conf";
   homeDirectory = "/home/hugh";
-  ssdFolder = "/home/hugh/SSDs";
+  ssdFolder = "/home/shared/SSDs";
   foldersToBackup = [
     "/home/hugh/.config/sops"
   ];
-  hddBackupFolder = "/home/hugh/Backups";
+  hddBackupFolder = "/home/shared/Backups";
   ssdBackupSystemdServiceName = "backup-local";
   immichBackupServiceName = "backup-immich";
 
@@ -159,6 +159,7 @@ in
   ];
   _module.args = {
     toMonitor = serviceNamesToMonitor;
+    ssdFolder = ssdFolder;
     ports = ports;
   };
 
@@ -468,7 +469,7 @@ in
   services.nfs.server = {
     enable = true;
     exports = ''
-      /home/hugh/SSDs    10.0.0.3/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+      ${ssdFolder}    10.0.0.3/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
     '';
     lockdPort = ports.openFirewall.nfsLockd;
     mountdPort = ports.openFirewall.nfsMountd;
@@ -531,6 +532,8 @@ in
   # Add group for /var/www/html/blog/ ownership
   users.groups.bloggers = { };
 
+  users.groups.shared = { };
+
   users.users = {
     ${username} = {
       isNormalUser = true;
@@ -548,6 +551,7 @@ in
         "jellyfin"
         "navidrome"
         "bloggers"
+        "shared"
       ];
       shell = pkgs.zsh;
     };
@@ -567,8 +571,13 @@ in
         "jellyfin"
         "navidrome"
         "bloggers"
+        "shared"
       ];
       shell = pkgs.zsh;
+    };
+    shared = {
+      isNormalUser = true;
+      description = "For sharing drives not mounted at root.";
     };
   };
 
