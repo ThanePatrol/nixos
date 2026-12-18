@@ -221,7 +221,7 @@ in
   systemd.services.navidrome.serviceConfig = {
     # Override default ProtectHome = true
     ProtectHome = lib.mkForce "read-only";
-    BindReadOnlyPaths = [ "/home/shared/SSDs/Music" ];
+    BindReadOnlyPaths = [ "${ssdFolder}/Music" ];
   };
 
   services.qbittorrent = {
@@ -538,9 +538,9 @@ in
   # Add group for /var/www/html/blog/ ownership
   users.groups.bloggers = { };
 
-   users.groups.shared = {
-     members = [ "navidrome" ];
-   };
+  users.groups.shared = {
+    members = [ "navidrome" ];
+  };
 
   users.users = {
     ${username} = {
@@ -590,8 +590,9 @@ in
     };
   };
 
-  system.activationScripts.shared_home_read =
-    pkgs.lib.stringAfter [ "users" ] "chown shared:shared /home/shared";
+  system.activationScripts.shared_home_read = pkgs.lib.stringAfter [
+    "users"
+  ] "chown shared:shared /home/shared";
 
   environment.systemPackages = syspackages.environment.systemPackages;
 
