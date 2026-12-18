@@ -218,6 +218,12 @@ in
     openFirewall = true;
   };
 
+  systemd.services.navidrome.serviceConfig = {
+    # Override default ProtectHome = true
+    ProtectHome = lib.mkForce "read-only";
+    BindReadOnlyPaths = [ "/home/shared/SSDs/Music" ];
+  };
+
   services.qbittorrent = {
     enable = true;
     webuiPort = ports.exposeProxy.qbittorrent.port;
@@ -532,7 +538,9 @@ in
   # Add group for /var/www/html/blog/ ownership
   users.groups.bloggers = { };
 
-  users.groups.shared = { };
+   users.groups.shared = {
+     members = [ "navidrome" ];
+   };
 
   users.users = {
     ${username} = {
@@ -578,8 +586,12 @@ in
     shared = {
       isNormalUser = true;
       description = "For sharing drives not mounted at root.";
+      homeMode = "770";
     };
   };
+
+  system.activationScripts.shared_home_read =
+    pkgs.lib.stringAfter [ "users" ] "chown shared:shared /home/shared";
 
   environment.systemPackages = syspackages.environment.systemPackages;
 
