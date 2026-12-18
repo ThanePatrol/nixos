@@ -19,6 +19,11 @@ let
     hugo
   ];
 
+  # Avoid errors from lua module checks since nvim 0.13 :/
+  nightfox-nvim = pkgs.vimPlugins.nightfox-nvim.overrideAttrs {
+    nvimSkipModules = [ "nightfox.lib.vim.init" ];
+  };
+
 in
 {
   home.username = "iw";

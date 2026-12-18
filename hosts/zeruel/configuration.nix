@@ -67,6 +67,10 @@ let
         port = 8096;
         hostname = "jellyfin.mandalidis.com";
       };
+      navidrome = {
+        port = 4533;
+        hostname = "tunes.mandalidis.com";
+      };
       paperless = {
         port = 8870;
         hostname = "paperless.mandalidis.com";
@@ -215,6 +219,11 @@ in
   };
 
   services.jellyfin = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  services.navidrome = {
     enable = true;
     openFirewall = true;
   };
@@ -566,6 +575,7 @@ in
         "lp" # for bluetooth
         "bluetooth"
         "jellyfin"
+        "navidrome"
         "bloggers"
       ];
       shell = pkgs.zsh;
@@ -584,6 +594,7 @@ in
         "lp" # for bluetooth
         "bluetooth"
         "jellyfin"
+        "navidrome"
         "bloggers"
       ];
       shell = pkgs.zsh;
