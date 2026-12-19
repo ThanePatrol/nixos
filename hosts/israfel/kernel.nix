@@ -21,29 +21,19 @@ let
       kernel = buildLinux {
         inherit stdenv lib;
         pname = "linux-asahi";
-        version = "7.2.15-fairydust";
-        modDirVersion = "7.2.15-fairydust";
-        extraMeta.branch = "7.2";
+        version = "7.3.8-fairydust";
+        modDirVersion = "7.3.8-fairydust";
+        extraMeta.branch = "7.3";
         src = fetchFromGitHub {
           owner = "AsahiLinux";
           repo = "linux";
-          rev = "432e09dca5d88e145eba6ff6080cd77aa5b8ccf8";
-          hash = "sha256-oB40IG6UgwgklAO8J09KY8/FPzF5nklvKvZe8A2/2Pg=";
+          rev = "db9cdf3dbac359ab05efc0acb7e9745e076a0de5";
+          hash = "sha256-5gs1Fnz3TtQblmdj29zX1cvjpUDbjJZh6bOshGq/zvo=";
         };
         kernelPatches = [
           {
             name = "Asahi config";
-            patch = # ./check-state.patch;
-              pkgs.writeText "fix-tools-u128.patch" ''
-                diff --git a/tools/build/Makefile.build b/tools/build/Makefile.build
-                --- a/tools/build/Makefile.build
-                +++ b/tools/build/Makefile.build
-                @@ -25,2 +25,4 @@
-
-                +CFLAGS += -D__u128=__uint128_t
-                +
-                 __build: $(if $(KBUILD_BUILTIN),$(builtin-target) $(lib-target)) \
-              '';
+            patch = null;
             structuredExtraConfig = with lib.kernel; {
               # Needed for GPU
               ARM64_16K_PAGES = yes;
