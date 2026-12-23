@@ -106,8 +106,8 @@ let
       minecraft = 25565;
       mosquitto = 1883;
       nfs = 2049;
-      ssl = 443;
       pingoraDev = 4430;
+      ssl = 443;
       # keep-sorted end
     };
     noFirewall = {
@@ -118,7 +118,6 @@ let
       processExporter = 9256;
       prometheusPort = 9090;
       tvRemote = 8099;
-
       # keep-sorted end
     };
   };
