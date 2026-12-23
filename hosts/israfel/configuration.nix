@@ -110,8 +110,9 @@ in
 
   fileSystems."${homeDirectory}/SSDs" = {
     device = "10.0.0.3:/export/SSDs";
-    fsType = "nfs";
+    fsType = "nfs4";
     options = [
+      "nfsvers=4.2"
       "noauto"
       "nofail"
       "x-systemd.automount"

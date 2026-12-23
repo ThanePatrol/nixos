@@ -105,12 +105,7 @@ let
       forgejo = 3005;
       minecraft = 25565;
       mosquitto = 1883;
-      nfsAcl = 2049;
-      nfsLockd = 4001;
-      nfsMountd = 4002;
-      nfsMountdRpc = 20048;
-      nfsPortmapper = 111;
-      nfsStatd = 4000;
+      nfs = 2049;
       ssl = 443;
       # keep-sorted end
     };
@@ -481,14 +476,14 @@ in
     };
   };
 
-  services.nfs.server = {
-    enable = true;
-    exports = ''
-      /export/SSDs    10.0.0.0/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=${toString config.users.users.shared.uid},anongid=${toString config.users.groups.shared.gid})
-    '';
-    lockdPort = ports.openFirewall.nfsLockd;
-    mountdPort = ports.openFirewall.nfsMountd;
-    statdPort = ports.openFirewall.nfsStatd;
+  services.nfs = {
+    settings.nfsd.vers3 = false;
+    server = {
+      enable = true;
+      exports = ''
+        /export/SSDs    10.0.0.0/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=${toString config.users.users.shared.uid},anongid=${toString config.users.groups.shared.gid})
+      '';
+    };
   };
   networking.firewall = {
     enable = true;
@@ -502,24 +497,13 @@ in
       ports.openFirewall.dev # general dev
       ports.openFirewall.minecraft # Minecraft
       ports.openFirewall.mosquitto # Mosquitto
-      ports.openFirewall.nfsAcl # NFS acl
-      ports.openFirewall.nfsLockd # NFS nlockmgr
-      ports.openFirewall.nfsMountd # NFS mountd
-      ports.openFirewall.nfsMountdRpc # NFS port
-      ports.openFirewall.nfsPortmapper # NFS portmapper
-      ports.openFirewall.nfsStatd # NFS status
+      ports.openFirewall.nfs # NFSv4
       ports.openFirewall.ssl # SSL for Pingora.
       # keep-sorted end
     ];
     allowedUDPPorts = [
       # keep-sorted start
       ports.openFirewall.minecraft # Minecraft
-      ports.openFirewall.nfsAcl # NFS acl
-      ports.openFirewall.nfsLockd # NFS nlockmgr
-      ports.openFirewall.nfsMountd # NFS mountd
-      ports.openFirewall.nfsMountdRpc # NFS port
-      ports.openFirewall.nfsPortmapper # NFS portmapper
-      ports.openFirewall.nfsStatd # NFS status
       # keep-sorted end
     ];
   };
