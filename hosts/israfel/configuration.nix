@@ -108,6 +108,22 @@ in
     ];
   };
 
+  fileSystems."${homeDirectory}/SSDs" = {
+    device = "10.0.0.3:/export/SSDs";
+    fsType = "nfs";
+    options = [
+      "noauto"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.mount-timeout=5s"
+      "x-systemd.idle-timeout=600"
+      "soft"
+      "timeo=50"
+      "retrans=2"
+      "retry=0"
+    ];
+  };
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";

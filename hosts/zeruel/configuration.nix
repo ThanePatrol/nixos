@@ -203,6 +203,7 @@ in
     # Export the drive for NFS.
     "/export/SSDs" = {
       device = "${ssdFolder}";
+      fsType = "none";
       options = [ "bind" ];
     };
   };
@@ -483,7 +484,7 @@ in
   services.nfs.server = {
     enable = true;
     exports = ''
-      /export/SSDs    10.0.0.1/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+      /export/SSDs    10.0.0.0/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=${toString config.users.users.shared.uid},anongid=${toString config.users.groups.shared.gid})
     '';
     lockdPort = ports.openFirewall.nfsLockd;
     mountdPort = ports.openFirewall.nfsMountd;
@@ -547,6 +548,7 @@ in
   users.groups.bloggers = { };
 
   users.groups.shared = {
+    gid = 972;
     members = [ "navidrome" ];
   };
 
@@ -593,6 +595,8 @@ in
     };
     shared = {
       isNormalUser = true;
+      uid = 1003;
+      group = "shared";
       description = "For sharing drives not mounted at root.";
       homeMode = "770";
     };
