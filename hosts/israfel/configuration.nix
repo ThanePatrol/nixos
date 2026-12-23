@@ -102,7 +102,10 @@ in
     };
     tmp.useTmpfs = true;
     zswap.enable = true;
-    supportedFilesystems = [ "ext4" ];
+    supportedFilesystems = [
+      "ext4"
+      "nfs"
+    ];
   };
 
   swapDevices = [

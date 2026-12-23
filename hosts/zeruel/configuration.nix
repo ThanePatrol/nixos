@@ -189,14 +189,22 @@ in
     ];
   };
 
-  fileSystems."${ssdFolder}" = {
-    device = "/dev/disk/by-uuid/e9d7c34a-bf3c-45d0-bb00-5aeb26d998e0";
-    fsType = "btrfs";
-    options = [
-      "noatime"
-      "nodev"
-      "nosuid"
-    ];
+  fileSystems = {
+
+    "${ssdFolder}" = {
+      device = "/dev/disk/by-uuid/e9d7c34a-bf3c-45d0-bb00-5aeb26d998e0";
+      fsType = "btrfs";
+      options = [
+        "noatime"
+        "nodev"
+        "nosuid"
+      ];
+    };
+    # Export the drive for NFS.
+    "/export/SSDs" = {
+      device = "${ssdFolder}";
+      options = [ "bind" ];
+    };
   };
 
   hardware = {
@@ -475,7 +483,7 @@ in
   services.nfs.server = {
     enable = true;
     exports = ''
-      ${ssdFolder}    10.0.0.3/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+      /export/SSDs    10.0.0.1/24(insecure,rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
     '';
     lockdPort = ports.openFirewall.nfsLockd;
     mountdPort = ports.openFirewall.nfsMountd;
