@@ -14,9 +14,14 @@ let
     jujutsu
     tree
   ];
-  
+
   project = with pkgs; [
+    # SSG
     hugo
+
+    # secrets
+    sops
+    age
   ];
 
   # Avoid errors from lua module checks since nvim 0.13 :/
@@ -169,6 +174,7 @@ in
       setopt histignorealldups sharehistory inc_append_history interactive_comments
       bindkey '^F' history-incremental-search-forward
       export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+      export EDITOR=nvim
       source "$HOME/dotfiles/shell/.aliases"
       source "$HOME/dotfiles/shell/.p10k.zsh"
       source "${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
@@ -195,19 +201,19 @@ in
       # Use n and N for window navigation
       unbind p
       bind-key N previous-window
-      
+
       # Do not ask confirmation to kill pane
       bind-key x kill-pane
-      
+
       # Copy highlighted content once drag finishes
       bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel
-      
+
       # Make it pretty
       set -g @catppuccin_flavor "mocha" # light="latte" dark="mocha"
       set -g status-left ""
       set -g status-right "#[fg=#{@thm_crust},bg=#{@thm_teal}] #S #[fg=#{@thm_crust},bg=#{@thm_mauve}] %k:%M %d-%m-%y "
       set -g status-right-length 100
-      
+
       set -g window-status-format "#[fg=#{@thm_crust},bg=#{@thm_text}] #I #[default] #[fg=#{@thm_text},bold]#{b:pane_current_path}"
       set -g window-status-current-format "#[fg=#{@thm_crust},bg=#{@thm_flamingo}] #I #[default] #[fg=#{@thm_rosewater},bold]#{b:pane_current_path}"
       set -g window-status-current-style "nounderscore"
@@ -269,6 +275,7 @@ in
       stylua
       clang-tools
       google-java-format
+      nixfmt
     ];
   };
 

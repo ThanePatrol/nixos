@@ -7,6 +7,7 @@ require("conform").setup({
 		c = { "clang-format" },
 		java = { "google-java-format" },
 		go = { "gofumpt", "goimports" },
+		nix = { "nixfmt" },
 	},
 	format_on_save = {
 		timeout_ms = 500,
