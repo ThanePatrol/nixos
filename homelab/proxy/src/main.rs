@@ -3,6 +3,7 @@ mod login;
 use async_trait::async_trait;
 use bytes::Bytes;
 use http::header;
+use include_optional::include_str_optional;
 use pingora::listeners::tls::TlsSettings;
 use pingora::prelude::*;
 use pingora::server::RunArgs;
@@ -19,10 +20,10 @@ use pingora::apps::http_app::HttpServer;
 use pingora::apps::http_app::ServeHttp;
 use pingora::protocols::http::ServerSession;
 use pingora::services::listening::Service;
-use prometheus::{register_int_counter, IntCounter};
+use prometheus::{IntCounter, register_int_counter};
 
 use serde::{Deserialize, Serialize};
-use tracing::{debug, info, Level};
+use tracing::{Level, debug, info};
 use tracing_subscriber::FmtSubscriber;
 
 use crate::login::SessionStore;
@@ -38,7 +39,20 @@ static SERVER_HITS: Lazy<IntCounter> = Lazy::new(|| {
 
 pub struct LoginApp;
 
-static ROUTE_CONFIG: &'static str = include_str!("../config.json");
+static ROUTE_CONFIG: &'static str = match include_str_optional!("../config.json") {
+    Some(s) => s,
+    None => option_env!("DEV_ROUTE_CONFIG").unwrap(),
+};
+
+static DOMAIN_NAME: &'static str = match option_env!("DOMAIN_NAME") {
+    Some(s) => s,
+    None => "mandalidis.com",
+};
+
+const PORT_SUFFIX: &str = match option_env!("PORT_SUFFIX") {
+    Some(s) => s,
+    None => "",
+};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ProxyRoute {
@@ -120,7 +134,7 @@ impl ProxyHttp for Proxy {
             .and_then(|h| h.to_str().ok())
             .unwrap_or("could not determine user agent");
 
-        if host == "login.mandalidis.com" {
+        if host == format!("login.{DOMAIN_NAME}{PORT_SUFFIX}") {
             return Ok(false);
         }
 
@@ -166,7 +180,9 @@ impl ProxyHttp for Proxy {
         let original_target = format!("https://{}{}", host, session.req_header().uri.to_string());
 
         let login_redirect = format!(
-            "https://login.mandalidis.com/login?redirect_to={}",
+            "https://login.{}{}/login?redirect_to={}",
+            DOMAIN_NAME,
+            PORT_SUFFIX,
             urlencoding::encode(&original_target)
         );
 
@@ -187,9 +203,12 @@ impl ProxyHttp for Proxy {
             .and_then(|h| h.to_str().ok())
             .unwrap_or("");
 
+        // Remove port from host header if present
+        let hostname = host.split(':').next().unwrap_or("");
+
         let (addr, tls, sni) = self
             .upstreams
-            .get(host)
+            .get(hostname)
             .ok_or_else(|| pingora::Error::explain(HTTPStatus(404), "unknown host"))?;
 
         Ok(Box::new(HttpPeer::new(addr.as_str(), *tls, sni.clone())))
@@ -218,7 +237,7 @@ fn main() {
         user_timeout: Duration::from_secs(85),
     });
 
-    let (cert_path, key_path) = ("/var/lib/pingora/cert.pem", "/var/lib/pingora/key.pem");
+    let (cert_path, key_path) = (env!("CERT_PATH"), env!("KEY_PATH"));
     let mut login_tls_settings =
         TlsSettings::intermediate(cert_path, key_path).expect("could not create tls settings");
     login_tls_settings
@@ -237,8 +256,8 @@ fn main() {
     let store = Arc::new(login::SessionStore {
         sessions: Mutex::new(HashMap::new()),
     });
-    let routes: Vec<ProxyRoute> =
-        serde_json::from_str(ROUTE_CONFIG).expect("Could not deserialize ROUTE_CONFIG");
+    let routes: Vec<ProxyRoute> = serde_json::from_str(ROUTE_CONFIG)
+        .expect(format!("Could not deserialize ROUTE_CONFIG: {ROUTE_CONFIG}").as_str());
 
     let routes = routes
         .into_iter()
@@ -264,17 +283,20 @@ fn main() {
     );
 
     let mut prometheus_service_http = pingora_prometheus::prometheus_http_service();
-    prometheus_service_http.add_tcp(env!("PROMETHEUS_PINGORA_PORT"));
+    prometheus_service_http.add_tcp(env!("PROMETHEUS_PINGORA_ADDR"));
 
     let mut login_service = login::login_service_http(store.clone());
     login_service.add_tls_with_settings(
-        env!("LOGIN_PINGORA_PORT"),
+        env!("LOGIN_PINGORA_ADDR"),
         Some(options.clone()),
         login_tls_settings,
     );
-    login_service.add_uds("/tmp/echo.sock", None);
 
-    proxy.add_tls_with_settings("0.0.0.0:443", Some(options.clone()), proxy_tls_settings);
+    proxy.add_tls_with_settings(
+        env!("LOCAL_PINGORA_ADDR"),
+        Some(options.clone()),
+        proxy_tls_settings,
+    );
 
     my_server.add_service(proxy);
     my_server.add_service(login_service);

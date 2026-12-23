@@ -36,6 +36,8 @@
           boringssl
         ];
 
+        pingoraPort = "4430";
+
       in
       with pkgs;
       {
@@ -68,12 +70,42 @@
           LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
           BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${llvmPackages.libclang.lib}/lib/clang/${lib.getVersion clang}/include";
 
-          # shellHook = ''
-          #   echo "sourcing venv"
-          #   set -o allexport && source .env && set +o allexport
-          #   echo "sourced venv"
-          # '';
+          # Setup compile and runtime dependencies in environment for reverse proxy development
 
+          PROMETHEUS_PINGORA_ADDR = "127.0.0.1:9442";
+          LOGIN_PINGORA_ADDR = "127.0.0.1:9443";
+
+          PORT_SUFFIX = ":${pingoraPort}";
+          LOCAL_PINGORA_ADDR = "0.0.0.0:${pingoraPort}";
+
+          DEV_ROUTE_CONFIG = builtins.toJSON [
+            {
+              hostname = "login.zeruel.com";
+              target = {
+                endpoint = "127.0.0.1:9443";
+              };
+            }
+            {
+              hostname = "jellyfin.zeruel.com";
+              target = {
+                endpoint = "127.0.0.1:8096";
+              };
+            }
+          ];
+          DOMAIN_NAME = "zeruel.com";
+
+          CERT_PATH = "./dev-cert.pem";
+          KEY_PATH = "./dev-key.pem";
+
+          shellHook = ''
+            if [[ ! -f "$CERT_PATH" || ! -f "$KEY_PATH" ]]; then
+              openssl req -x509 -newkey rsa:4096 \
+                -keyout "$KEY_PATH" -out "$CERT_PATH"  \
+                -sha256 -days 3650 -nodes -subj "/C=XX/ST=StateName/L=CityName/O=CompanyName/OU=CompanySectionName/CN=CommonNameOrHostname"
+            fi
+
+            set -a && source .env && set +a
+          '';
         };
       }
     );

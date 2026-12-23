@@ -107,6 +107,7 @@ let
       mosquitto = 1883;
       nfs = 2049;
       ssl = 443;
+      pingoraDev = 4430;
       # keep-sorted end
     };
     noFirewall = {

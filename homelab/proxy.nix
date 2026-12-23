@@ -63,8 +63,11 @@ let
     LD_FOR_TARGET = "ld";
     LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
     BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${pkgs.llvmPackages.libclang.lib}/lib/clang/${lib.getVersion pkgs.clang}/include";
-    PROMETHEUS_PINGORA_PORT = "127.0.0.1:${builtins.toString ports.noFirewall.pingoraPrometheus}";
-    LOGIN_PINGORA_PORT = "127.0.0.1:${builtins.toString ports.exposeProxy.pingoraLogin.port}";
+    PROMETHEUS_PINGORA_ADDR = "127.0.0.1:${builtins.toString ports.noFirewall.pingoraPrometheus}";
+    LOGIN_PINGORA_ADDR = "127.0.0.1:${builtins.toString ports.exposeProxy.pingoraLogin.port}";
+    LOCAL_PINGORA_ADDR = "0.0.0.0:443";
+    CERT_PATH = "/var/lib/pingora/cert.pem";
+    KEY_PATH = "/var/lib/pingora/key.pem";
   };
 
 in

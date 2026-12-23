@@ -9,7 +9,7 @@ use std::num::ParseIntError;
 use std::sync::Arc;
 
 use async_trait::async_trait;
-use http::{header, HeaderMap, HeaderValue, Response, StatusCode};
+use http::{HeaderMap, HeaderValue, Response, StatusCode, header};
 use once_cell::sync::Lazy;
 use openidconnect::{EndpointMaybeSet, EndpointNotSet, EndpointSet};
 use pingora::apps::http_app::{HttpServer, ServeHttp};
@@ -23,6 +23,16 @@ use openidconnect::reqwest;
 use openidconnect::{
     AuthorizationCode, ClientId, ClientSecret, CsrfToken, IssuerUrl, Nonce, PkceCodeVerifier,
     RedirectUrl, Scope, TokenResponse,
+};
+
+static DOMAIN_NAME: &'static str = match option_env!("DOMAIN_NAME") {
+    Some(s) => s,
+    None => "mandalidis.com",
+};
+
+const PORT_SUFFIX: &str = match option_env!("PORT_SUFFIX") {
+    Some(s) => s,
+    None => "",
 };
 
 static SUCCESS_LOGIN: Lazy<prometheus::IntCounter> = Lazy::new(|| {
@@ -180,7 +190,7 @@ impl LoginApp {
                 url::form_urlencoded::parse(q.as_bytes()).find(|(k, _)| k == "redirect_to")
             })
             .map(|(_, v)| v.into_owned())
-            .unwrap_or_else(|| "https://login.mandalidis.com/".to_string());
+            .unwrap_or_else(|| format!("https://login.{DOMAIN_NAME}{PORT_SUFFIX}/").to_string());
 
         let (pkce_challenge, pkce_verifier) = openidconnect::PkceCodeChallenge::new_random_sha256();
 
@@ -311,9 +321,10 @@ impl LoginApp {
             .header(
                 header::SET_COOKIE,
                 format!(
-                    "{}={}; HttpOnly; Secure; SameSite=Lax; Path=/; Domain=mandalidis.com",
+                    "{}={}; HttpOnly; Secure; SameSite=Lax; Path=/; Domain={}",
                     SESSION_COOKIE_NAME,
-                    session_store_key.to_string()
+                    session_store_key.to_string(),
+                    DOMAIN_NAME
                 ),
             )
             .header(header::CONTENT_LENGTH, 0)
