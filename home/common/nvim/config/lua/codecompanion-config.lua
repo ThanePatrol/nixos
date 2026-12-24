@@ -1,5 +1,5 @@
 local is_work = require('utils').is_cloudtop()
-local adapter_name = "antigravity"
+local adapter_name = is_work and "jetski" or "antigravity"
 
 require("codecompanion").setup({
     interactions = {
@@ -18,6 +18,7 @@ require("codecompanion").setup({
                 local helpers = require("codecompanion.adapters.acp.helpers")
                 return {
                     name = adapter_name,
+                    formatted_name = is_work and "Jetski" or "Antigravity",
                     type = "acp",
                     roles = {llm = "assistant", user = "user"},
                     opts = {vision = true},
