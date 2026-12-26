@@ -134,6 +134,7 @@ in
   ];
 
   networking = {
+    interfaces.wlan0.mtu = 9000;
     # Quad9
     nameservers = [
       "9.9.9.9"

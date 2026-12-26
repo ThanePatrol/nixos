@@ -15,7 +15,7 @@ let
   email = customArgs.email;
   inputs = customArgs.inputs;
   gitUserName = customArgs.gitUserName;
-  system = customArgs.system;
+  _system = customArgs.system;
 
   rcloneConfPath = "/home/hugh/.config/rclone/rclone.conf";
   homeDirectory = "/home/hugh";
@@ -33,7 +33,7 @@ let
     "get-connected-clients"
   ];
 
-  _tenGbEthernetPort1 = "enp36s0f0"; # physically the bottom port
+  tenGbEthernetPort1 = "enp36s0f0"; # physically the bottom port
   _tenGbEthernetPort2 = "enp36s0f1";
   _onboardGigabitEthernetPort1 = "enp38s0";
   _onboardGigabitEthernetPort2 = "enp39s0"; # physically the bottom port
@@ -375,6 +375,7 @@ in
   };
 
   networking = {
+    interfaces.${tenGbEthernetPort1}.mtu = 9000;
     networkmanager.enable = false;
     nameservers = [
       "9.9.9.9"
