@@ -1450,16 +1450,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "include_optional"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5ad74261146ea73c53b02bb611bc0eb01cb96fc07a987f217e3ffaa21d167cd"
-dependencies = [
- "quote",
- "syn 2.0.118",
-]
-
-[[package]]
 name = "indexmap"
 version = "1.9.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2641,7 +2631,6 @@ dependencies = [
  "async-trait",
  "bytes",
  "http",
- "include_optional",
  "once_cell",
  "openidconnect",
  "pingora",

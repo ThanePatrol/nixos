@@ -3,7 +3,6 @@ mod login;
 use async_trait::async_trait;
 use bytes::Bytes;
 use http::header;
-use include_optional::include_str_optional;
 use pingora::listeners::tls::TlsSettings;
 use pingora::prelude::*;
 use pingora::server::RunArgs;
@@ -39,10 +38,11 @@ static SERVER_HITS: Lazy<IntCounter> = Lazy::new(|| {
 
 pub struct LoginApp;
 
-static ROUTE_CONFIG: &'static str = match include_str_optional!("../config.json") {
-    Some(s) => s,
-    None => option_env!("DEV_ROUTE_CONFIG").unwrap(),
-};
+#[cfg(feature = "prod")]
+static ROUTE_CONFIG: &'static str = include_str!("../config.json");
+
+#[cfg(feature = "dev")]
+static ROUTE_CONFIG: &'static str = env!("DEV_ROUTE_CONFIG");
 
 static DOMAIN_NAME: &'static str = match option_env!("DOMAIN_NAME") {
     Some(s) => s,
@@ -56,7 +56,7 @@ const PORT_SUFFIX: &str = match option_env!("PORT_SUFFIX") {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ProxyRoute {
-    pub hostname: String,
+    pub address: String,
     pub target: RouteTarget,
 }
 
@@ -152,7 +152,7 @@ impl ProxyHttp for Proxy {
                 "current sessions are: {:?}",
                 self.sessions.sessions.lock().await.iter().fold(
                     String::new(),
-                    |accumulator, (i, data)| {
+                    |accumulator, (_, data)| {
                         format!(
                             "{accumulator}, user={} role={:?} visits={}",
                             data.user.email.to_lowercase(),
@@ -265,9 +265,9 @@ fn main() {
         .fold(HashMap::new(), |mut accumulator, route| {
             // The login page needs proper TLS.
             // Everything else does not so just crudge substring match.
-            let is_tls = route.hostname.contains("login");
+            let is_tls = route.address.contains("login");
             accumulator.insert(
-                route.hostname,
+                route.address,
                 (route.target.endpoint, is_tls, route.target.sni),
             );
 

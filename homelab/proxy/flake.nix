@@ -80,13 +80,13 @@
 
           DEV_ROUTE_CONFIG = builtins.toJSON [
             {
-              hostname = "login.zeruel.com";
+              address = "login.zeruel.com:4430";
               target = {
                 endpoint = "127.0.0.1:9443";
               };
             }
             {
-              hostname = "jellyfin.zeruel.com";
+              address = "jellyfin.zeruel.com:4430";
               target = {
                 endpoint = "127.0.0.1:8096";
               };

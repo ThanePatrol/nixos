@@ -45,55 +45,55 @@ let
       # keep-sorted start numeric=yes
       blog = {
         port = 1313;
-        hostname = "blog.mandalidis.com";
+        address = "blog.mandalidis.com";
       };
       forgejo = {
         port = 3005;
-        hostname = "git.mandalidis.com";
+        address = "git.mandalidis.com";
       };
       grafanaPort = {
         port = 3001;
-        hostname = "grafana.mandalidis.com";
+        address = "grafana.mandalidis.com";
       };
       homeAssistant = {
         port = 8123;
-        hostname = "home.mandalidis.com";
+        address = "home.mandalidis.com";
       };
       immich = {
         port = 2283;
-        hostname = "immich.mandalidis.com";
+        address = "immich.mandalidis.com";
       };
       jellyfin = {
         port = 8096;
-        hostname = "jellyfin.mandalidis.com";
+        address = "jellyfin.mandalidis.com";
       };
       navidrome = {
         port = 4533;
-        hostname = "tunes.mandalidis.com";
+        address = "tunes.mandalidis.com";
       };
       paperless = {
         port = 8870;
-        hostname = "paperless.mandalidis.com";
+        address = "paperless.mandalidis.com";
       };
       pihole = {
         port = 3002;
-        hostname = "pihole.mandalidis.com";
+        address = "pihole.mandalidis.com";
       };
       pingoraLogin = {
         port = 8443;
-        hostname = "login.mandalidis.com";
+        address = "login.mandalidis.com";
       };
       qbittorrent = {
         port = 8010;
-        hostname = "torrent.mandalidis.com";
+        address = "torrent.mandalidis.com";
       };
       ttyd = {
         port = 3004;
-        hostname = "terminal.mandalidis.com";
+        address = "terminal.mandalidis.com";
       };
       zigbee2MQTT = {
         port = 8080;
-        hostname = "zigbee.mandalidis.com";
+        address = "zigbee.mandalidis.com";
       };
       # keep-sorted end
     };
@@ -618,7 +618,7 @@ in
     lfs.enable = true;
     settings = {
       server = {
-        ROOT_URL = "https://${ports.exposeProxy.forgejo.hostname}/";
+        ROOT_URL = "https://${ports.exposeProxy.forgejo.address}/";
         HTTP_PORT = ports.exposeProxy.forgejo.port;
       };
     };
@@ -633,8 +633,8 @@ in
       PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS = true;
       PAPERLESS_OCR_LANGUAGE = "eng";
       PAPERLESS_CONSUMER_RECURSIVE = true;
-      PAPERLESS_URL = "https://${ports.exposeProxy.paperless.hostname}";
-      PAPERLESS_CSRF_TRUSTED_ORIGINS = "https://${ports.exposeProxy.paperless.hostname}";
+      PAPERLESS_URL = "https://${ports.exposeProxy.paperless.address}";
+      PAPERLESS_CSRF_TRUSTED_ORIGINS = "https://${ports.exposeProxy.paperless.address}";
     };
   };
 
